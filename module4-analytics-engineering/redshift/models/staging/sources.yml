@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: raw_nyc_tlc_record_data
+    database: "{{ env_var('DBT_REDSHIFT_SOURCE_DATABASE') }}"
+
+    # IMPORTANT: When the source is Glue Data Catalog, `schema` must match the Glue
+    # Database name, and each entry in `tables` must match an actual table name
+    # under that Glue database
+    schema: "{{ env_var('DBT_REDSHIFT_SOURCE_SCHEMA') }}"
+    tables:
+      - name: green_trip_data
+      - name: yellow_trip_data
+      - name: fhv_trip_data
+      - name: zone_lookup
